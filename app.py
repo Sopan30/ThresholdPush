@@ -46,6 +46,8 @@ if eng_file and studio_file:
 
             # Filter to final output columns
             final_df = merged_df[required_columns]
+            # Remove rows where 'Value' is null
+            final_df = final_df.dropna(subset=["Value"])
 
         st.success(f"Merged successfully! Total matching rows: **{len(final_df)}**")
 
